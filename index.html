@@ -1375,7 +1375,7 @@ var GameRec = (function () {
         var l = S.last;
         if (!l) { return { score: 0, detail: '' }; }
         return { score: l.score,
-                 detail: modeById(S.modeId).name + ' · 목표 ' + fmtSec(l.rec.targetMs) + '초 · 차이 ' + l.txt.gap,
+                 detail: modeById(S.modeId).name + ' · 목표 ' + (l.rec.targetMs / 1000).toFixed(2) + '초 · 오차 ' + l.txt.value,
                  durationSec: l.rec.elapsedMs / 1000 };
       }
     });
